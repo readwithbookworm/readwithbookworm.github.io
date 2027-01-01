@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bookworm — Your cozy corner for shelves, margin notes, and friends</title>
+  <meta name="description" content="bookworm is a cozy reading journal, personal bookshelf, and book club app. Track pages, % or audio minutes, save margin notes and reading spots, and read alongside friends." />
+  <link rel="icon" type="image/png" href="/bookworm-legal/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F0;
+      --surface: #FFFDF8;
+      --surface-muted: #F3EDE0;
+      --border: #E4DEC9;
+      --chai-border: #D8B4AC;
+      --ink: #1F2124;
+      --ink-secondary: #5E5448;
+      --espresso: #6B271C;
+      --accent-soft: #F4E5E2;
+      --honey: #EFC663;
+      --caramel: #C97E28;
+      --sage: #3F5E46;
+      --sage-soft: #E4EDE5;
+      --walnut: #231811;
+      --walnut-plank: #4B3322;
+      --forest: #424B24;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    ::selection {
+      background: var(--accent-soft);
+      color: var(--espresso);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--espresso);
+      outline-offset: 2px;
+    }
+
+    body {
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      margin: 0;
+      padding: 0;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Header */
+    header {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(250, 247, 240, 0.94);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      width: 118px;
+      height: 29px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+
+    .nav-links a:hover { color: var(--espresso); }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 64px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(34px, 4.4vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--espresso);
+    }
+
+    .hero-sub {
+      margin: 0 0 28px;
+      font-size: 17px;
+      color: var(--ink-secondary);
+      max-width: 48ch;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 15px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease;
+    }
+
+    .btn-primary {
+      background: var(--accent-soft);
+      color: var(--espresso);
+      border: 1px solid var(--chai-border);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: #eedad6;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-muted);
+      transform: translateY(-1px);
+    }
+
+    .hero-meta {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .ios-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-muted);
+      color: var(--ink);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    @keyframes heroFloat {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Phone Showcase */
+    .phone-frame {
+      background: var(--surface);
+      border-radius: 32px;
+      padding: 14px;
+      box-shadow: 0 24px 56px rgba(35, 24, 17, 0.10);
+      max-width: 344px;
+      margin: 0 auto;
+      width: 100%;
+      animation: heroFloat 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .phone-screen {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 16px;
+    }
+
+    .phone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .phone-title {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .streak-chip {
+      background: var(--accent-soft);
+      color: var(--espresso);
+      border: 1px solid var(--chai-border);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .shelf-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .shelf-tab {
+      padding: 6px 0 8px;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: color 180ms ease;
+    }
+    .shelf-tab.active {
+      color: var(--espresso);
+      border-bottom: 2px solid var(--espresso);
+      margin-bottom: -1px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active {
+      display: block;
+      animation: panelFade 260ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mini-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .mini-card:last-child { margin-bottom: 0; }
+
+    .mini-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .week-dots {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
+    .day-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      margin: 0 auto 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+    }
+
+    .day-dot.active {
+      background: var(--honey);
+      border-color: var(--caramel);
+      color: var(--ink);
+    }
+
+    .mini-book {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .book-cover-mini {
+      width: 38px;
+      height: 54px;
+      border-radius: 6px;
+      background: var(--espresso);
+      color: var(--honey);
+      border: 1.5px solid var(--honey);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .mini-meta {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--surface-muted);
+      border-radius: 999px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 68%;
+      height: 100%;
+      background: var(--espresso);
+      border-radius: 999px;
+    }
+
+    .quote-note {
+      font-style: italic;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+
+    .spot-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--sage);
+      background: var(--sage-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    /* Editorial Feature Bands (alternating, visual-led like mynu.app) */
+    .features-header {
+      text-align: center;
+      max-width: 580px;
+      margin: 0 auto 4px;
+    }
+
+    .features-header h2 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      letter-spacing: -0.025em;
+    }
+
+    .features-header p {
+      margin: 0;
+      font-size: 16px;
+      color: var(--ink-secondary);
+    }
+
+    .bands {
+      padding: 28px 0 64px;
+      display: grid;
+      gap: 44px;
+    }
+
+    .band {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .band.reverse .band-visual { order: -1; }
+
+    .band-copy h3 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    .band-copy p {
+      margin: 0 0 16px;
+      font-size: 15.5px;
+      color: var(--ink-secondary);
+      max-width: 44ch;
+    }
+
+    .band-detail {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--espresso);
+      background: var(--accent-soft);
+      border: 1px solid var(--chai-border);
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    .band-visual {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    /* Visual 1: Walnut Bookshelf */
+    .walnut-shelf {
+      background: var(--walnut);
+      border-radius: 12px;
+      padding: 18px 16px 12px;
+    }
+
+    .shelf-plank {
+      height: 10px;
+      background: var(--walnut-plank);
+      border-radius: 4px;
+      margin-top: 2px;
+    }
+
+    .spines-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 128px;
+    }
+
+    .spine {
+      border-radius: 4px 4px 0 0;
+      padding: 10px 6px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFDF8;
+      cursor: pointer;
+      transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), filter 200ms ease;
+    }
+
+    .spine:hover {
+      transform: rotate(180deg) translateY(8px);
+      filter: brightness(1.06);
+    }
+
+    .spine-1 { width: 36px; height: 114px; background: var(--espresso); }
+    .spine-2 { width: 42px; height: 122px; background: var(--caramel); color: var(--ink); }
+    .spine-3 { width: 34px; height: 104px; background: var(--forest); }
+    .spine-4 { width: 40px; height: 118px; background: var(--honey); color: var(--ink); }
+    .spine-5 { width: 36px; height: 108px; background: var(--espresso); }
+
+    .shelf-caption {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    /* Visual 2: Log Reading Modal Snippet */
+    .log-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .log-pill {
+      text-align: center;
+      padding: 7px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .log-pill:hover { transform: translateY(-1px); }
+
+    .log-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--chai-border);
+      color: var(--espresso);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .cal-cell {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--ink-secondary);
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .cal-cell:hover { transform: scale(1.06); }
+
+    .cal-cell.read {
+      background: var(--honey);
+      border-color: var(--caramel);
+      color: var(--ink);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .phone-frame, .tab-panel.active { animation: none; }
+      .spine, .log-pill, .cal-cell, .btn-primary, .btn-secondary { transition: none; }
+    }
+
+    /* Visual 3: Margin Note Post */
+    .note-card-visual {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .note-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .note-quote {
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.5;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+
+    /* Visual 4: Quiet Club Card */
+    .club-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .club-row:last-child { margin-bottom: 0; }
+
+    .avatar-stack {
+      display: flex;
+      align-items: center;
+    }
+
+    .avatar-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--surface);
+      background: var(--accent-soft);
+      color: var(--espresso);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: -6px;
+    }
+
+    .avatar-dot:first-child { margin-left: 0; }
+
+    /* Philosophy */
+    .philosophy {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 48px 36px;
+      margin-bottom: 64px;
+      text-align: center;
+    }
+
+    .philosophy-mark {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .philosophy h2 {
+      margin: 0 0 12px;
+      font-size: 30px;
+      letter-spacing: -0.025em;
+    }
+
+    .philosophy p {
+      margin: 0 auto;
+      max-width: 58ch;
+      color: var(--ink-secondary);
+      font-size: 16px;
+    }
+
+    /* FAQ */
+    .faq-section {
+      padding: 0 0 68px;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .faq-section h2 {
+      text-align: center;
+      margin: 0 0 28px;
+      font-size: 28px;
+      letter-spacing: -0.025em;
+    }
+
+    .faq-list { display: grid; gap: 10px; }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+
+    summary {
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--espresso); font-size: 18px; font-weight: 700; }
+    details[open] summary::after { content: "−"; }
+
+    details p {
+      margin: 10px 0 0;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 48px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--espresso);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover { text-decoration: underline; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 40px 0 44px; text-align: center; }
+      .hero-sub { margin: 0 auto 24px; }
+      .cta-row, .hero-meta { justify-content: center; }
+      .band { grid-template-columns: 1fr; padding: 26px 22px; gap: 24px; }
+      .band.reverse .band-visual { order: 0; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a class="brand-link" href="./index.html" aria-label="bookworm home">
+        <svg class="brand-icon" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <rect width="120" height="120" fill="#FAF7F0"/>
+          <path d="M18 39L60 46L102 39V86L60 93L18 86V39Z" fill="#6B271C"/>
+          <path d="M24 36C37 31 49 34 60 42C71 34 83 31 96 36V80C83 75 71 78 60 86C49 78 37 75 24 80V36Z" fill="#FFFDF8"/>
+          <path d="M24 36C37 31 49 34 60 42V86C49 78 37 75 24 80V36Z" fill="#9E3B33"/>
+          <path d="M60 42C71 34 83 31 96 36V80C83 75 71 78 60 86V42Z" fill="#EFC663"/>
+          <path d="M60 84C49 70 36 66 36 55C36 47 45 45 54 50C64 55 72 60 81 55C85 52 84 44 74 39C79 44 79 49 74 51C66 54 56 46 47 44C36 42 29 50 32 60C35 70 49 74 60 84Z" fill="#C97E28"/>
+        </svg>
+        <svg class="brand-wordmark" viewBox="0 0 260 64" fill="none" aria-hidden="true">
+          <circle cx="248" cy="22" r="4.2" fill="#EFC663"/>
+          <path d="M 22 44 V 15 C 22 10 31 10 31 16 V 28 C 31 28 21 28 21 39 C 21 48 31 51 39 48 C 46 45 47 36 42 31 C 37 26 28 28 26 34" stroke="#1F2124" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 44 47 C 49 51 60 51 65 44 C 69 38 66 29 58 29 C 50 29 47 38 51 45 C 55 51 68 51 74 46" stroke="#1F2124" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 74 46 C 79 51 90 51 94 44 C 98 38 95 29 87 29 C 79 29 76 38 80 45 C 84 51 95 51 102 47" stroke="#1F2124" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 105 49 V 15 C 105 11 112 11 112 15 V 39" stroke="#1F2124" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 106 39 C 112 31 122 29 122 34 C 122 39 112 40 112 40 L 124 49" stroke="#1F2124" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 124 49 C 128 51 132 45 133 32 C 134 45 138 50 142 50 C 146 50 149 43 150 32 C 151 44 155 50 160 50 C 165 50 168 41 168 32" stroke="#1F2124" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 168 45 C 172 51 184 51 188 44 C 192 38 189 29 181 29 C 173 29 170 38 174 45 C 178 51 188 51 195 47" stroke="#1F2124" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 197 49 V 32 M 197 38 C 200 30 208 28 213 33" stroke="#1F2124" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 216 49 V 35 C 216 29 228 29 228 36 V 49 M 228 36 C 228 29 240 29 240 36 V 45 C 240 50 247 50 250 44" stroke="#1F2124" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#philosophy">Philosophy</a>
+        <a href="#faq">FAQ</a>
+        <a href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Meet <em>bookworm</em> — your cozy corner for shelves, margin notes, and friends.</h1>
+        <p class="hero-sub">
+          Ever finish a book and forget the passage that stayed with you—or lose track of what your friends are reading? bookworm turns your reading life into a calm, personal shelf.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="./support.html">Get iOS updates &amp; support</a>
+        </div>
+        <div class="hero-meta">
+          <span class="ios-tag">iOS App · Coming Soon</span>
+        </div>
+      </div>
+
+      <div class="phone-frame" aria-label="Bookworm My Shelf screen preview">
+        <div class="phone-screen">
+          <div class="phone-header">
+            <span class="phone-title">My Shelf</span>
+            <span class="streak-chip">6-day streak</span>
+          </div>
+
+          <div class="shelf-tabs" role="tablist" aria-label="My Shelf tabs">
+            <button type="button" class="shelf-tab" role="tab" aria-selected="false" data-tab="books">Books</button>
+            <button type="button" class="shelf-tab active" role="tab" aria-selected="true" data-tab="stats">Statistics</button>
+            <button type="button" class="shelf-tab" role="tab" aria-selected="false" data-tab="activities">Activities</button>
+          </div>
+
+          <div class="tab-panel active" data-panel="stats">
+            <div class="mini-card">
+              <div class="mini-label">This week · 144 pages</div>
+              <div class="week-dots">
+                <div><div class="day-dot active" aria-label="Monday complete"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#1F2124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>M</div>
+                <div><div class="day-dot active" aria-label="Tuesday complete"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#1F2124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Tu</div>
+                <div><div class="day-dot active" aria-label="Wednesday complete"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#1F2124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>W</div>
+                <div><div class="day-dot active" aria-label="Thursday complete"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#1F2124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Th</div>
+                <div><div class="day-dot active" aria-label="Friday complete"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#1F2124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>F</div>
+                <div><div class="day-dot active" aria-label="Saturday complete"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#1F2124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Sa</div>
+                <div><div class="day-dot">0</div>Su</div>
+              </div>
+            </div>
+
+            <div class="mini-card">
+              <div class="mini-book">
+                <div class="book-cover-mini" aria-hidden="true">P</div>
+                <div style="flex: 1;">
+                  <div style="font-weight: 700; font-size: 13.5px;">Piranesi</div>
+                  <div class="mini-meta">Susanna Clarke · p. 166 / 245 · 68%</div>
+                  <div class="progress-track"><div class="progress-fill"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mini-card">
+              <p class="quote-note">“The Beauty of the House is immeasurable; its Kindness infinite.”</p>
+              <span class="spot-tag">
+                <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.25 8 14.5 8 14.5C8 14.5 13 10.25 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.25C7.03 8.25 6.25 7.47 6.25 6.5C6.25 5.53 7.03 4.75 8 4.75C8.97 4.75 9.75 5.53 9.75 6.5C9.75 7.47 8.97 8.25 8 8.25Z" fill="#3F5E46"/></svg>
+                Armistice Coffee
+              </span>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="books">
+            <div class="mini-card">
+              <div class="mini-book">
+                <div class="book-cover-mini" aria-hidden="true">P</div>
+                <div style="flex: 1;">
+                  <div style="font-weight: 700; font-size: 13.5px;">Piranesi</div>
+                  <div class="mini-meta">Reading · p. 166 / 245</div>
+                </div>
+              </div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-book">
+                <div class="book-cover-mini" style="background: var(--forest);" aria-hidden="true">N</div>
+                <div style="flex: 1;">
+                  <div style="font-weight: 700; font-size: 13.5px;">Normal People</div>
+                  <div class="mini-meta">Finished · Sally Rooney</div>
+                </div>
+              </div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-book">
+                <div class="book-cover-mini" style="background: var(--caramel); color: var(--ink);" aria-hidden="true">B</div>
+                <div style="flex: 1;">
+                  <div style="font-weight: 700; font-size: 13.5px;">Babel</div>
+                  <div class="mini-meta">Want to read · R.F. Kuang</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="activities">
+            <div class="mini-card">
+              <div style="font-weight: 700; font-size: 13px;">Logged +24 pages · Piranesi</div>
+              <div class="mini-meta">Today · Armistice Coffee</div>
+            </div>
+            <div class="mini-card">
+              <div style="font-weight: 700; font-size: 13px;">Logged +35 min audio · Babel</div>
+              <div class="mini-meta">Yesterday · Evening walk</div>
+            </div>
+            <div class="mini-card">
+              <div style="font-weight: 700; font-size: 13px;">Finished Normal People</div>
+              <div class="mini-meta">3 days ago · 266 pages</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="bands" aria-labelledby="features-heading">
+      <div class="features-header">
+        <h2 id="features-heading">Explore features</h2>
+        <p>Built like a quiet neighborhood café—warm paper, clear progress, and zero algorithmic noise.</p>
+      </div>
+      <article class="band">
+        <div class="band-copy">
+          <h3>Your reading life, turned into a shelf</h3>
+          <p>Browse your books spine-out on a warm walnut shelf. Import your Goodreads CSV in seconds and discover new reads matched to your genres and daily pace.</p>
+          <span class="band-detail">Goodreads CSV import · Genre &amp; pace Discover</span>
+        </div>
+        <div class="band-visual" aria-hidden="true">
+          <div class="walnut-shelf">
+            <div class="spines-row">
+              <div class="spine spine-1">Piranesi</div>
+              <div class="spine spine-2">Babel</div>
+              <div class="spine spine-3">Normal People</div>
+              <div class="spine spine-4">Intermezzo</div>
+              <div class="spine spine-5">Pachinko</div>
+            </div>
+            <div class="shelf-plank"></div>
+          </div>
+          <div class="shelf-caption">
+            <span>5 books on shelf</span>
+            <span>Matches Literary &amp; Fantasy</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="band reverse">
+        <div class="band-copy">
+          <h3>Log pages, % completion, or audio minutes in seconds</h3>
+          <p>Whether you read from paperbooks, e-readers, or audiobooks, every session can be logged seamlessly to keep up your weekly reading streaks!</p>
+          <span class="band-detail">Weekly &amp; monthly reading calendar</span>
+        </div>
+        <div class="band-visual">
+          <div class="log-pills" role="group" aria-label="Logging unit preview">
+            <button type="button" class="log-pill active">Pages</button>
+            <button type="button" class="log-pill">% completion</button>
+            <button type="button" class="log-pill">Audio min</button>
+          </div>
+          <div class="mini-label">December reading streak (tap a day)</div>
+          <div class="cal-grid">
+            <button type="button" class="cal-cell read" aria-pressed="true">14</button>
+            <button type="button" class="cal-cell read" aria-pressed="true">15</button>
+            <button type="button" class="cal-cell" aria-pressed="false">16</button>
+            <button type="button" class="cal-cell read" aria-pressed="true">17</button>
+            <button type="button" class="cal-cell read" aria-pressed="true">18</button>
+            <button type="button" class="cal-cell read" aria-pressed="true">19</button>
+            <button type="button" class="cal-cell read" aria-pressed="true">20</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="band">
+        <div class="band-copy">
+          <h3>Keep margin notes and the places you read</h3>
+          <p>Save a favorite quote, a photo of a dog-eared page, and tag the coffee shop or park bench where a chapter stayed with you.</p>
+          <span class="band-detail">Quotes · Page photos · Reading spots</span>
+        </div>
+        <div class="band-visual" aria-hidden="true">
+          <div class="note-card-visual">
+            <div class="note-head">
+              <strong>Piranesi · p. 166</strong>
+              <span>Today</span>
+            </div>
+            <p class="note-quote">“Perhaps even people you like and admire immensely can make you see the World in ways you would rather not.”</p>
+            <span class="spot-tag">
+              <svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M8 1.5C5.24 1.5 3 3.74 3 6.5C3 10.25 8 14.5 8 14.5C8 14.5 13 10.25 13 6.5C13 3.74 10.76 1.5 8 1.5ZM8 8.25C7.03 8.25 6.25 7.47 6.25 6.5C6.25 5.53 7.03 4.75 8 4.75C8.97 4.75 9.75 5.53 9.75 6.5C9.75 7.47 8.97 8.25 8 8.25Z" fill="#3F5E46"/></svg>
+              Central Library
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <article class="band reverse">
+        <div class="band-copy">
+          <h3>Read better together, without the noise</h3>
+          <p>Follow friends you actually know, see what’s on their nightstand, and organize cozy book clubs with zero ads or algorithmic clutter.</p>
+          <span class="band-detail">Private clubs · Friend feed</span>
+        </div>
+        <div class="band-visual" aria-hidden="true">
+          <div class="club-row">
+            <div>
+              <div style="font-weight: 700; font-size: 14px;">Sunday Café Club</div>
+              <div class="mini-meta">Reading Intermezzo · Next meetup Sun</div>
+            </div>
+            <div class="avatar-stack">
+              <span class="avatar-dot">CY</span>
+              <span class="avatar-dot">ML</span>
+              <span class="avatar-dot">SK</span>
+            </div>
+          </div>
+          <div class="club-row">
+            <div>
+              <div style="font-weight: 700; font-size: 14px;">Sci-Fi &amp; Tea</div>
+              <div class="mini-meta">Reading Project Hail Mary</div>
+            </div>
+            <div class="avatar-stack">
+              <span class="avatar-dot">LV</span>
+              <span class="avatar-dot">AP</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="philosophy" class="philosophy">
+      <svg class="philosophy-mark" viewBox="0 0 120 120" fill="none" role="img" aria-label="bookworm emblem">
+        <rect width="120" height="120" fill="#FAF7F0"/>
+        <path d="M18 39L60 46L102 39V86L60 93L18 86V39Z" fill="#6B271C"/>
+        <path d="M24 36C37 31 49 34 60 42C71 34 83 31 96 36V80C83 75 71 78 60 86C49 78 37 75 24 80V36Z" fill="#FFFDF8"/>
+        <path d="M24 36C37 31 49 34 60 42V86C49 78 37 75 24 80V36Z" fill="#9E3B33"/>
+        <path d="M60 42C71 34 83 31 96 36V80C83 75 71 78 60 86V42Z" fill="#EFC663"/>
+        <path d="M60 84C49 70 36 66 36 55C36 47 45 45 54 50C64 55 72 60 81 55C85 52 84 44 74 39C79 44 79 49 74 51C66 54 56 46 47 44C36 42 29 50 32 60C35 70 49 74 60 84Z" fill="#C97E28"/>
+      </svg>
+      <h2>Why we built bookworm</h2>
+      <p>
+        Most book apps feel like noisy review databases or busy screens. bookworm is crafted around unhurried reading, steamy cups of coffee, and stories that transport you and your friends out of the page.
+      </p>
+    </section>
+
+    <section id="faq" class="faq-section">
+      <h2>Questions &amp; answers</h2>
+      <div class="faq-list">
+        <details>
+          <summary>Can I import my Goodreads library?</summary>
+          <p>Yes. Export your Goodreads library CSV and import it directly inside Bookworm during onboarding or from Settings, preserving your shelves, ratings, and book metadata.</p>
+        </details>
+        <details>
+          <summary>Does Bookworm support audiobooks and e-readers?</summary>
+          <p>Yes. When logging a reading session, you can switch between pages, percentage (%), or audio minutes so every format counts toward your daily goal and streak.</p>
+        </details>
+        <details>
+          <summary>How is my data handled and how do I delete my account?</summary>
+          <p>We never sell your personal data or reading history. You can permanently delete your account and associated shelf data anytime inside the app under Settings &rarr; Delete Account, or by emailing <a href="mailto:bookwormapp.support@gmail.com" style="color: var(--espresso);">bookwormapp.support@gmail.com</a>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 bookworm &middot; Connie Yang</span>
+      <nav class="footer-links" aria-label="Legal and support">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./support.html">Support</a>
+        <a href="mailto:bookwormapp.support@gmail.com">bookwormapp.support@gmail.com</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.shelf-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-tab');
+        document.querySelectorAll('.shelf-tab').forEach(function (t) {
+          var active = t === btn;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        document.querySelectorAll('.tab-panel').forEach(function (p) {
+          p.classList.toggle('active', p.getAttribute('data-panel') === target);
+        });
+      });
+    });
+
+    document.querySelectorAll('.log-pill').forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        document.querySelectorAll('.log-pill').forEach(function (p) {
+          p.classList.toggle('active', p === pill);
+        });
+      });
+    });
+
+    document.querySelectorAll('.cal-cell').forEach(function (cell) {
+      cell.addEventListener('click', function () {
+        var isRead = cell.classList.toggle('read');
+        cell.setAttribute('aria-pressed', isRead ? 'true' : 'false');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Bookworm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: "DM Sans", sans-serif;
+      background: #FAF7F0;
+      color: #1F2124;
+      margin: 0;
+      padding: 36px 20px;
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #FFFDF8;
+      border: 1px solid #E4DEC9;
+      border-radius: 16px;
+      padding: 32px;
+    }
+    h1 { margin-top: 0; font-size: 28px; letter-spacing: -0.4px; }
+    h2 { margin-top: 28px; font-size: 18px; color: #6B271C; }
+    h3 { margin-top: 18px; font-size: 15.5px; }
+    p, li { color: #36332E; font-size: 15px; }
+    .meta { color: #5E5448; font-size: 14px; margin-bottom: 24px; }
+    a { color: #6B271C; }
+    .nav { margin-bottom: 20px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav"><a href="./index.html">&larr; Bookworm Legal &amp; Support</a></div>
+    <h1>Privacy Policy</h1>
+    <div class="meta">
+      <strong>Effective Date:</strong> January 1, 2027<br />
+      <strong>App Name:</strong> Bookworm<br />
+      <strong>Developer:</strong> Connie Yang<br />
+      <strong>Contact Email:</strong> <a href="mailto:bookwormapp.support@gmail.com">bookwormapp.support@gmail.com</a>
+    </div>
+
+    <h2>1. Overview</h2>
+    <p>Bookworm ("we", "our", or "us") respects your privacy. This Privacy Policy explains what information we collect when you use the Bookworm mobile application and web services (the "Service"), why we collect it, how it is stored, and your choices regarding your data.</p>
+
+    <h2>2. Information We Collect</h2>
+    <h3>A. Information You Provide Directly</h3>
+    <ul>
+      <li><strong>Account Information:</strong> Display name, email address, and authentication provider identifier when you sign up via Email, Google Sign-In, or Sign in with Apple.</li>
+      <li><strong>Profile Details &amp; Privacy:</strong> Optional @username, biography, reader badge, profile photo, and your <strong>Public vs. Private</strong> shelf visibility preference (allowing you to require follow-request approval before others view your bookshelf, activity, and stats).</li>
+      <li><strong>Reading &amp; Shelf Data:</strong> Books you add or import (via Goodreads, Kindle, or Kobo CSV exports), reading status (Reading, Want to Read, Finished), page/percentage/audio-minute logs, star ratings, margin notes, optional reading photos, and optional third-space reading locations (e.g., coffee shops, libraries, parks).</li>
+      <li><strong>Clubs &amp; Social Activity:</strong> Reading updates shared to your Feed, kudos, comments (which you can delete at any time), content/comment moderation reports, club gatherings, RSVPs, book polls, and discussion board replies.</li>
+      <li><strong>Optional Phone Discovery:</strong> If you choose to enter your phone number for friend discovery or sync your device contacts, phone numbers are normalized and hashed on your device using SHA-256 before being sent to our servers. We do not upload or store your raw address book contacts.</li>
+    </ul>
+
+    <h3>B. Information Collected Automatically &amp; Third-Party Services</h3>
+    <ul>
+      <li><strong>Authentication, Database &amp; Media Storage:</strong> User accounts, profiles, shelves, reading logs, uploaded reading photos, and 7-day in-app notification history are stored in Supabase (encrypted in transit via HTTPS/TLS and at rest).</li>
+      <li><strong>Push Notifications:</strong> If you enable push notifications, your Expo push token and notification category preferences are stored to deliver friend, comment, and club alerts.</li>
+      <li><strong>Book Metadata Lookups:</strong> When you search for books or import a CSV without full metadata, Bookworm queries Google Books and Open Library using book titles, authors, or ISBNs (no personal user data is sent).</li>
+      <li><strong>Diagnostics &amp; Support:</strong> Bookworm does not run third-party advertising or behavioral analytics SDKs. Optional diagnostic details are only shared if you choose to email support (<a href="mailto:bookwormapp.support@gmail.com">bookwormapp.support@gmail.com</a>).</li>
+    </ul>
+
+    <h2>3. How We Use Your Information</h2>
+    <ul>
+      <li>Create and authenticate your account and sync your shelves across devices.</li>
+      <li>Calculate your daily goals, reading streaks, and personalized Discover recommendations.</li>
+      <li>Power social features you opt into (following friends, sharing reading logs to the Feed, and hosting/joining clubs).</li>
+      <li>Respond to support requests and maintain app security and reliability.</li>
+    </ul>
+
+    <h2>4. Sharing &amp; Third-Party Processors</h2>
+    <p>We <strong>do not sell</strong> your personal data and <strong>do not share</strong> it for cross-context behavioral or third-party advertising. We share data only with essential infrastructure processors strictly to operate Bookworm:</p>
+    <ul>
+      <li><strong>Supabase</strong> (authentication, Postgres database, file storage)</li>
+      <li><strong>Apple / Google</strong> (sign-in authentication)</li>
+      <li><strong>Expo Push Service</strong> (delivering optional push notifications you opt into)</li>
+    </ul>
+
+    <h2>5. Data Retention &amp; Account Deletion</h2>
+    <p>We retain your data for as long as your account is active.</p>
+    <ul>
+      <li><strong>In-App Deletion:</strong> You can permanently delete your account at any time by opening <strong>My Shelf &rarr; Settings &rarr; Delete Account</strong>. This deletes your authentication record, profile, shelves, reading logs, and social connections.</li>
+      <li><strong>Email Deletion Requests:</strong> You may also request account deletion by emailing <a href="mailto:bookwormapp.support@gmail.com">bookwormapp.support@gmail.com</a> from your registered email address.</li>
+    </ul>
+
+    <h2>6. Your Privacy Rights</h2>
+    <p>Depending on where you live (including under PIPEDA in Canada, CCPA/CPRA, and GDPR), you have the right to access, correct, export, or delete your personal data, and to withdraw optional permissions (such as Contacts, Photos, or Camera) in your device Settings at any time.</p>
+
+    <h2>7. Children's Privacy</h2>
+    <p>Bookworm is intended for users aged <strong>13 and older</strong> (or the applicable age of digital consent in your region). We do not knowingly collect personal data from children under 13.</p>
+
+    <h2>8. Changes to This Policy</h2>
+    <p>We will update the "Effective Date" above when this policy changes and notify you in-app or by email for material updates.</p>
+  </div>
+</body>
+</html>

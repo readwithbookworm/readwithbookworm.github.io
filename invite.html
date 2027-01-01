@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join me on bookworm</title>
+  <link rel="icon" href="./favicon.png" />
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "DM Sans", "Segoe UI", sans-serif;
+      background: #FAF7F0;
+      color: #1F2124;
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+    .card {
+      max-width: 400px;
+      width: 100%;
+      background: #FFFDF8;
+      border: 1px solid #E4DEC9;
+      border-radius: 22px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(31, 33, 36, 0.06);
+    }
+    .logo {
+      width: 150px;
+      height: auto;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 22px;
+      margin: 0 0 8px;
+      color: #1F2124;
+    }
+    p {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #5E5448;
+      margin: 0 0 22px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      box-sizing: border-box;
+      margin-bottom: 10px;
+    }
+    .btn-primary {
+      background: #6B271C;
+      color: #FFFDF8;
+    }
+    .btn-secondary {
+      background: #F4E5E2;
+      color: #6B271C;
+      border: 1px solid #D8B4AC;
+    }
+    .hint {
+      font-size: 12.5px;
+      color: #6B6258;
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img src="./bookworm-logo.png" alt="bookworm" class="logo" />
+    <h1 id="headline">You’re invited to bookworm</h1>
+    <p id="subcopy">Track your reading, share margin notes, and follow friends’ bookshelves.</p>
+    <a id="openAppBtn" href="bookclubapp://" class="btn btn-primary">Open in bookworm</a>
+    <a id="downloadBtn" href="https://testflight.apple.com" class="btn btn-secondary">Get bookworm on iOS</a>
+    <p class="hint">Already installed? Tap “Open in bookworm” to view your friend’s profile.</p>
+  </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var uid = params.get('u');
+      var handle = params.get('h');
+      if (handle) {
+        document.getElementById('headline').textContent = '@' + handle + ' invited you to bookworm';
+      }
+      if (uid) {
+        var deepLink = 'bookclubapp://friend/' + encodeURIComponent(uid);
+        document.getElementById('openAppBtn').setAttribute('href', deepLink);
+      }
+    })();
+  </script>
+</body>
+</html>
