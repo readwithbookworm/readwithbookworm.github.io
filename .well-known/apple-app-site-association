@@ -1,0 +1,20 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "H9N5T6QT4S.com.connieyang.bookworm",
+        "paths": [
+          "/invite*",
+          "/reset-password*",
+          "/u*"
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": [
+      "H9N5T6QT4S.com.connieyang.bookworm"
+    ]
+  }
+}
